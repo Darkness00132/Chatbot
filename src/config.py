@@ -71,7 +71,7 @@ class SearchConfig:
     ARTICLE_MATCH_BOOST = 0.50
     CONSTITUTION_BOOST = 0.20
     LABOR_BOOST = 0.15
-    RELATED_MIN_RATIO = 0.85
+    RELATED_MIN_RATIO = 0.96
     CONSTITUTION_HINT = "دستور"
     LABOR_HINT = "قانون العمل"
 
@@ -79,11 +79,15 @@ class SearchConfig:
 class LLMConfig:
     PROVIDER = os.getenv("LLM_PROVIDER", "ollama")
     TEMPERATURE = 0.1
-    MAX_TOKENS = 300
+    MAX_TOKENS = 160
 
     OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://127.0.0.1:11434")
     OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen3.5:2b")
-    OLLAMA_TIMEOUT = 90
+    OLLAMA_CTX_SIZE = 1024
+    OLLAMA_KEEP_ALIVE = "60m"
+    OLLAMA_TOP_K = 20
+    OLLAMA_TOP_P = 0.8
+    OLLAMA_TIMEOUT = 60
 
     OPENAI_BASE_URL = os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1")
     OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
@@ -118,4 +122,5 @@ class UIConfig:
         "(رقم 14 لسنة 2025) أو الدستور المصري، وهجيب لك الشرح والمادة المختصة فورًا."
     )
     INPUT_PLACEHOLDER = "اكتب سؤالك القانوني هنا..."
+    LOADING_TEXT = "جاري تجهيز الإجابة..."
     NOT_FOUND_MESSAGE = "عذرًا، لم أتمكن من العثور على مادة قانونية مطابقة لسؤالك."

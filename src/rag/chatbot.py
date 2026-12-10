@@ -36,11 +36,7 @@ class LegalChatbot:
             )
 
         primary, related = self.select_context_articles(matches)
-        context_articles = [primary]
-        if related is not None:
-            context_articles.append(related)
-
-        user_prompt = build_rag_prompt(question, context_articles)
+        user_prompt = build_rag_prompt(question, [primary])
         generated_text = self.llm.generate(LEGAL_SYSTEM_PROMPT, user_prompt)
         full_answer = format_final_answer(generated_text, primary, related)
 

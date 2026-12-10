@@ -29,7 +29,9 @@ st.markdown(
 
 @st.cache_resource
 def load_chatbot() -> LegalChatbot:
-    return LegalChatbot()
+    bot = LegalChatbot()
+    bot.llm.warmup()
+    return bot
 
 
 st.title(UIConfig.TITLE)
@@ -52,7 +54,8 @@ if user_question:
 
     with st.chat_message("assistant"):
         try:
-            reply = chatbot.ask(user_question)
+            with st.spinner(UIConfig.LOADING_TEXT):
+                reply = chatbot.ask(user_question)
             st.markdown(reply.answer)
             st.session_state.messages.append({"role": "assistant", "content": reply.answer})
         except RuntimeError as error:

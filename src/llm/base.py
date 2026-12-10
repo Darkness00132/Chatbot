@@ -10,5 +10,8 @@ def strip_thinking_tags(text: str) -> str:
 class LLMProvider:
     model_name: str = ""
 
+    def warmup(self) -> None:
+        pass
+
     def generate(self, system_prompt: str, user_prompt: str) -> str:
         raise NotImplementedError("Subclasses must implement generate()")

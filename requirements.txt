@@ -1,0 +1,9 @@
+pypdf
+pandas
+nltk
+scikit-learn
+sentence-transformers
+faiss-cpu
+rouge-score
+requests
+streamlit
